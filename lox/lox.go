@@ -11,6 +11,12 @@ func Tokenize(source string) {
 			fmt.Println("LEFT_PAREN ( null")
 		case ')':
 			fmt.Println("RIGHT_PAREN ) null")
+		case '}':
+			fmt.Println("RIGHT_BRACE } null")
+		case '{':
+			fmt.Println("LEFT_BRACE { null")
+		case ',':
+			fmt.Println("COMMA , null")
 		}
 	}
 	fmt.Println("EOF  null")
