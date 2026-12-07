@@ -1,12 +1,20 @@
 package lox
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+
+	// "github.com/ahmadmuhamadi/loxodrome/lox"
+)
 
 var HadError bool
 func Tokenize(source string) {
+	line := 1
 	for i := 0; i < len(source); i++ {
 		c := source[i]
 		switch c {
+		case '\n':
+			line++
 		case '(':
 			fmt.Println("LEFT_PAREN ( null")
 		case ')':
@@ -27,6 +35,9 @@ func Tokenize(source string) {
 			fmt.Println("SEMICOLON ; null")
 		case '*':
 			fmt.Println("STAR * null")	
+		default:
+			fmt.Fprintf(os.Stderr, "[line %d] Error: Unexpected character: %c\n", line, c)
+			HadError = true
 		}
 	}
 	fmt.Println("EOF  null")
