@@ -19,7 +19,9 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error reading file: %v\n", err)
 		os.Exit(1)
 	}
-
+	// for i := 0; i < len(source); i++ {
+	// 		fmt.Println(string(source[i]))
+	// }
 	switch command {
 	case "tokenize":
 		lox.Tokenize(string(source))
